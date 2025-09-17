@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="description" content="Gamified Learning Platform for Rural Education">
+    <title>EduQuest - Learn & Play</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header with User Stats -->
+    <header class="header">
+        <div class="logo">
+            <h1>🎮 EduQuest</h1>
+            <span class="tagline" data-lang="tagline">Learn, Play, Grow!</span>
+        </div>
+        <div class="user-stats">
+            <div class="stat-item">
+                <span class="stat-icon">⭐</span>
+                <span id="userPoints" class="stat-value">0</span>
+                <span class="stat-label" data-lang="points">Points</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🏆</span>
+                <span id="userLevel" class="stat-value">1</span>
+                <span class="stat-label" data-lang="level">Level</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🔥</span>
+                <span id="userStreak" class="stat-value">0</span>
+                <span class="stat-label" data-lang="streak">Streak</span>
+            </div>
+        </div>
+        <div class="controls">
+            <select id="languageSelector" class="language-selector">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+            <button id="offlineIndicator" class="offline-indicator">
+                <span class="status-dot"></span>
+                <span data-lang="online">Online</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <button class="nav-btn active" data-section="home">
+            <span class="nav-icon">🏠</span>
+            <span data-lang="home">Home</span>
+        </button>
+        <button class="nav-btn" data-section="games">
+            <span class="nav-icon">🎯</span>
+            <span data-lang="games">Games</span>
+        </button>
+        <button class="nav-btn" data-section="progress">
+            <span class="nav-icon">📊</span>
+            <span data-lang="progress">Progress</span>
+        </button>
+        <button class="nav-btn" data-section="badges">
+            <span class="nav-icon">🏅</span>
+            <span data-lang="badges">Badges</span>
+        </button>
+        <button class="nav-btn" data-section="leaderboard">
+            <span class="nav-icon">📈</span>
+            <span data-lang="leaderboard">Leaderboard</span>
+        </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <h2 class="section-title" data-lang="welcome">Welcome to EduQuest!</h2>
+            <div class="welcome-card">
+                <p data-lang="welcomeMsg">Start your learning adventure! Choose a subject and begin playing educational games.</p>
+                <div class="quick-stats">
+                    <div class="quick-stat-card">
+                        <h3 data-lang="todayProgress">Today's Progress</h3>
+                        <div class="progress-bar">
+                            <div id="dailyProgress" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text"><span id="dailyXP">0</span>/100 XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject Cards -->
+            <div class="subject-grid">
+                <div class="subject-card math" data-subject="math">
+                    <div class="subject-icon">🔢</div>
+                    <h3 data-lang="mathematics">Mathematics</h3>
+                    <p data-lang="mathDesc">Master numbers, algebra, and geometry</p>
+                    <div class="subject-progress">
+                        <div class="progress-bar small">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button class="play-btn" data-lang="playNow">Play Now</button>
+                </div>
+
+                <div class="subject-card science" data-subject="science">
+                    <div class="subject-icon">🔬</div>
+                    <h3 data-lang="science">Science</h3>
+                    <p data-lang="scienceDesc">Explore physics, chemistry, and biology</p>
+                    <div class="subject-progress">
+                        <div class="progress-bar small">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button class="play-btn" data-lang="comingSoon">Coming Soon</button>
+                </div>
+
+                <div class="subject-card technology" data-subject="technology">
+                    <div class="subject-icon">💻</div>
+                    <h3 data-lang="technology">Technology</h3>
+                    <p data-lang="techDesc">Learn coding and digital skills</p>
+                    <div class="subject-progress">
+                        <div class="progress-bar small">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button class="play-btn" data-lang="comingSoon">Coming Soon</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="content-section">
+            <h2 class="section-title" data-lang="mathQuiz">Math Quiz Challenge</h2>
+            
+            <!-- Difficulty Selection -->
+            <div class="difficulty-selector">
+                <h3 data-lang="selectDifficulty">Select Difficulty:</h3>
+                <div class="difficulty-buttons">
+                    <button class="diff-btn" data-difficulty="easy">
+                        <span class="diff-icon">🌱</span>
+                        <span data-lang="easy">Easy</span>
+                        <span class="diff-desc" data-lang="easyDesc">Grade 6-7</span>
+                    </button>
+                    <button class="diff-btn" data-difficulty="medium">
+                        <span class="diff-icon">🌿</span>
+                        <span data-lang="medium">Medium</span>
+                        <span class="diff-desc" data-lang="mediumDesc">Grade 8-9</span>
+                    </button>
+                    <button class="diff-btn" data-difficulty="hard">
+                        <span class="diff-icon">🌲</span>
+                        <span data-lang="hard">Hard</span>
+                        <span class="diff-desc" data-lang="hardDesc">Grade 10-12</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game Area -->
+            <div id="gameArea" class="game-area hidden">
+                <div class="game-header">
+                    <div class="game-stats">
+                        <span><span data-lang="score">Score</span>: <span id="gameScore">0</span></span>
+                        <span><span data-lang="question">Question</span>: <span id="questionNumber">1</span>/10</span>
+                        <span><span data-lang="time">Time</span>: <span id="gameTimer">30</span>s</span>
+                    </div>
+                    <div class="game-lives">
+                        <span data-lang="lives">Lives</span>: 
+                        <span id="livesDisplay">❤️❤️❤️</span>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h3 id="questionText">What is 5 + 3?</h3>
+                    <div class="answer-options" id="answerOptions">
+                        <!-- Answer buttons will be dynamically generated -->
+                    </div>
+                </div>
+
+                <div class="power-ups">
+                    <button class="power-up-btn" id="skipBtn" title="Skip Question">
+                        <span>⏭️</span>
+                        <span class="power-up-count">3</span>
+                    </button>
+                    <button class="power-up-btn" id="fiftyBtn" title="50/50">
+                        <span>✂️</span>
+                        <span class="power-up-count">2</span>
+                    </button>
+                    <button class="power-up-btn" id="timeBtn" title="Extra Time">
+                        <span>⏰</span>
+                        <span class="power-up-count">1</span>
+                    </button>
+                </div>
+
+                <button id="quitGame" class="quit-btn" data-lang="quitGame">Quit Game</button>
+            </div>
+
+            <!-- Game Results -->
+            <div id="gameResults" class="game-results hidden">
+                <h2 data-lang="gameOver">Game Over!</h2>
+                <div class="results-stats">
+                    <div class="result-item">
+                        <span class="result-label" data-lang="finalScore">Final Score:</span>
+                        <span id="finalScore" class="result-value">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" data-lang="correctAnswers">Correct Answers:</span>
+                        <span id="correctAnswers" class="result-value">0/10</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" data-lang="pointsEarned">Points Earned:</span>
+                        <span id="pointsEarned" class="result-value">+0</span>
+                    </div>
+                </div>
+                <div class="results-buttons">
+                    <button id="playAgain" class="btn-primary" data-lang="playAgain">Play Again</button>
+                    <button id="backToHome" class="btn-secondary" data-lang="backHome">Back to Home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="content-section">
+            <h2 class="section-title" data-lang="yourProgress">Your Progress</h2>
+            
+            <div class="progress-overview">
+                <div class="progress-card">
+                    <h3 data-lang="overallStats">Overall Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-number" id="totalGames">0</span>
+                            <span class="stat-desc" data-lang="gamesPlayed">Games Played</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="totalCorrect">0</span>
+                            <span class="stat-desc" data-lang="correctTotal">Correct Answers</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="avgScore">0%</span>
+                            <span class="stat-desc" data-lang="avgScore">Average Score</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="bestStreak">0</span>
+                            <span class="stat-desc" data-lang="bestStreak">Best Streak</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <h3 data-lang="subjectProgress">Subject Progress</h3>
+                    <div class="subject-progress-list">
+                        <div class="subject-progress-item">
+                            <span class="subject-name">🔢 <span data-lang="mathematics">Mathematics</span></span>
+                            <div class="progress-bar">
+                                <div id="mathProgress" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-percent">0%</span>
+                        </div>
+                        <div class="subject-progress-item">
+                            <span class="subject-name">🔬 <span data-lang="science">Science</span></span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-percent">0%</span>
+                        </div>
+                        <div class="subject-progress-item">
+                            <span class="subject-name">💻 <span data-lang="technology">Technology</span></span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-percent">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <h3 data-lang="recentActivity">Recent Activity</h3>
+                    <div id="activityList" class="activity-list">
+                        <p class="no-activity" data-lang="noActivity">No recent activity. Start playing to see your progress!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Badges Section -->
+        <section id="badges" class="content-section">
+            <h2 class="section-title" data-lang="yourBadges">Your Badges</h2>
+            
+            <div class="badges-grid">
+                <div class="badge-card earned" data-badge="firstStep">
+                    <div class="badge-icon">🎯</div>
+                    <h3 data-lang="firstStep">First Step</h3>
+                    <p data-lang="firstStepDesc">Complete your first game</p>
+                    <div class="badge-status earned" data-lang="earned">Earned!</div>
+                </div>
+
+                <div class="badge-card" data-badge="quickLearner">
+                    <div class="badge-icon locked">🚀</div>
+                    <h3 data-lang="quickLearner">Quick Learner</h3>
+                    <p data-lang="quickLearnerDesc">Score 100% in any game</p>
+                    <div class="badge-status" data-lang="locked">Locked</div>
+                </div>
+
+                <div class="badge-card" data-badge="consistent">
+                    <div class="badge-icon locked">📅</div>
+                    <h3 data-lang="consistent">Consistent</h3>
+                    <p data-lang="consistentDesc">Play for 7 days in a row</p>
+                    <div class="badge-status" data-lang="locked">Locked</div>
+                </div>
+
+                <div class="badge-card" data-badge="mathWhiz">
+                    <div class="badge-icon locked">🧮</div>
+                    <h3 data-lang="mathWhiz">Math Whiz</h3>
+                    <p data-lang="mathWhizDesc">Complete 10 math games</p>
+                    <div class="badge-status" data-lang="locked">Locked</div>
+                </div>
+
+                <div class="badge-card" data-badge="problemSolver">
+                    <div class="badge-icon locked">💡</div>
+                    <h3 data-lang="problemSolver">Problem Solver</h3>
+                    <p data-lang="problemSolverDesc">Solve 100 problems correctly</p>
+                    <div class="badge-status" data-lang="locked">Locked</div>
+                </div>
+
+                <div class="badge-card" data-badge="champion">
+                    <div class="badge-icon locked">👑</div>
+                    <h3 data-lang="champion">Champion</h3>
+                    <p data-lang="championDesc">Reach Level 10</p>
+                    <div class="badge-status" data-lang="locked">Locked</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard" class="content-section">
+            <h2 class="section-title" data-lang="leaderboard">Leaderboard</h2>
+            
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-period="today" data-lang="today">Today</button>
+                <button class="tab-btn" data-period="week" data-lang="thisWeek">This Week</button>
+                <button class="tab-btn" data-period="month" data-lang="thisMonth">This Month</button>
+                <button class="tab-btn" data-period="all" data-lang="allTime">All Time</button>
+            </div>
+
+            <div class="leaderboard-content">
+                <div class="your-rank">
+                    <h3 data-lang="yourRank">Your Rank</h3>
+                    <div class="rank-card">
+                        <span class="rank-number">#--</span>
+                        <span class="rank-name">You</span>
+                        <span class="rank-points">0 points</span>
+                    </div>
+                </div>
+
+                <div class="top-players">
+                    <h3 data-lang="topPlayers">Top Players</h3>
+                    <div id="leaderboardList" class="leaderboard-list">
+                        <!-- Sample data for demo -->
+                        <div class="leaderboard-item">
+                            <span class="rank">🥇</span>
+                            <span class="player-name">Demo Player 1</span>
+                            <span class="player-points">1250 pts</span>
+                        </div>
+                        <div class="leaderboard-item">
+                            <span class="rank">🥈</span>
+                            <span class="player-name">Demo Player 2</span>
+                            <span class="player-points">1100 pts</span>
+                        </div>
+                        <div class="leaderboard-item">
+                            <span class="rank">🥉</span>
+                            <span class="player-name">Demo Player 3</span>
+                            <span class="player-points">950 pts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Achievement Popup -->
+    <div id="achievementPopup" class="achievement-popup hidden">
+        <div class="achievement-content">
+            <div class="achievement-icon">🏆</div>
+            <h3 id="achievementTitle">Achievement Unlocked!</h3>
+            <p id="achievementDesc">You've earned a new badge!</p>
+        </div>
+    </div>
+
+    <!-- Teacher Access Button -->
+    <button id="teacherAccessBtn" class="teacher-access-btn" title="Teacher Dashboard">
+        👩‍🏫
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/translations.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

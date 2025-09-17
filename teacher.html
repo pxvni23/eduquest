@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - EduQuest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/teacher.css">
+</head>
+<body>
+    <header class="header teacher-header">
+        <div class="logo">
+            <h1>👩‍🏫 Teacher Dashboard</h1>
+            <span class="tagline">Track Student Progress</span>
+        </div>
+        <div class="controls">
+            <button id="exportData" class="btn-secondary">📥 Export Data</button>
+            <button id="backToApp" class="btn-primary">🎮 Back to App</button>
+        </div>
+    </header>
+
+    <main class="teacher-main">
+        <!-- Overview Section -->
+        <section class="dashboard-section">
+            <h2>Class Overview</h2>
+            <div class="stats-grid dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>Total Students</h3>
+                        <p class="stat-value" id="totalStudents">25</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <h3>Games Played Today</h3>
+                        <p class="stat-value" id="gamesToday">12</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>Average Score</h3>
+                        <p class="stat-value" id="avgClassScore">78%</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <h3>Engagement Rate</h3>
+                        <p class="stat-value" id="engagementRate">85%</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Charts -->
+        <section class="dashboard-section">
+            <h2>Performance Analytics</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Subject Performance</h3>
+                    <div class="chart-container">
+                        <div class="bar-chart" id="subjectChart">
+                            <div class="bar-item">
+                                <div class="bar-label">Mathematics</div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="width: 75%; background: #4CAF50;"></div>
+                                    <span class="bar-value">75%</span>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">Science</div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="width: 60%; background: #2196F3;"></div>
+                                    <span class="bar-value">60%</span>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">Technology</div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="width: 45%; background: #FF9800;"></div>
+                                    <span class="bar-value">45%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Weekly Progress</h3>
+                    <div class="chart-container">
+                        <div class="progress-chart">
+                            <div class="week-stats">
+                                <div class="day-stat">
+                                    <div class="day-label">Mon</div>
+                                    <div class="day-bar" style="height: 60%"></div>
+                                    <div class="day-value">60%</div>
+                                </div>
+                                <div class="day-stat">
+                                    <div class="day-label">Tue</div>
+                                    <div class="day-bar" style="height: 75%"></div>
+                                    <div class="day-value">75%</div>
+                                </div>
+                                <div class="day-stat">
+                                    <div class="day-label">Wed</div>
+                                    <div class="day-bar" style="height: 80%"></div>
+                                    <div class="day-value">80%</div>
+                                </div>
+                                <div class="day-stat">
+                                    <div class="day-label">Thu</div>
+                                    <div class="day-bar" style="height: 70%"></div>
+                                    <div class="day-value">70%</div>
+                                </div>
+                                <div class="day-stat">
+                                    <div class="day-label">Fri</div>
+                                    <div class="day-bar" style="height: 85%"></div>
+                                    <div class="day-value">85%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student List -->
+        <section class="dashboard-section">
+            <h2>Student Performance</h2>
+            <div class="filters">
+                <select id="gradeFilter" class="filter-select">
+                    <option value="all">All Grades</option>
+                    <option value="6">Grade 6</option>
+                    <option value="7">Grade 7</option>
+                    <option value="8">Grade 8</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                    <option value="12">Grade 12</option>
+                </select>
+                <select id="subjectFilter" class="filter-select">
+                    <option value="all">All Subjects</option>
+                    <option value="math">Mathematics</option>
+                    <option value="science">Science</option>
+                    <option value="technology">Technology</option>
+                </select>
+                <input type="text" id="searchStudent" class="search-input" placeholder="Search student...">
+            </div>
+
+            <div class="student-table-container">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Grade</th>
+                            <th>Games Played</th>
+                            <th>Avg Score</th>
+                            <th>Streak</th>
+                            <th>Last Active</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <!-- Sample data for demo -->
+                        <tr>
+                            <td>Rahul Kumar</td>
+                            <td>Grade 8</td>
+                            <td>15</td>
+                            <td><span class="score-badge high">85%</span></td>
+                            <td>🔥 7 days</td>
+                            <td>2 hours ago</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>Priya Sharma</td>
+                            <td>Grade 7</td>
+                            <td>12</td>
+                            <td><span class="score-badge high">92%</span></td>
+                            <td>🔥 5 days</td>
+                            <td>Today</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>Amit Singh</td>
+                            <td>Grade 9</td>
+                            <td>8</td>
+                            <td><span class="score-badge medium">70%</span></td>
+                            <td>🔥 2 days</td>
+                            <td>Yesterday</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>Sneha Patel</td>
+                            <td>Grade 6</td>
+                            <td>20</td>
+                            <td><span class="score-badge high">88%</span></td>
+                            <td>🔥 10 days</td>
+                            <td>1 hour ago</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>Raj Verma</td>
+                            <td>Grade 8</td>
+                            <td>5</td>
+                            <td><span class="score-badge low">55%</span></td>
+                            <td>1 day</td>
+                            <td>3 days ago</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section class="dashboard-section">
+            <h2>Key Insights</h2>
+            <div class="insights-grid">
+                <div class="insight-card positive">
+                    <div class="insight-icon">📈</div>
+                    <div class="insight-content">
+                        <h4>Engagement Up 15%</h4>
+                        <p>Student engagement has increased by 15% this week compared to last week.</p>
+                    </div>
+                </div>
+                <div class="insight-card warning">
+                    <div class="insight-icon">⚠️</div>
+                    <div class="insight-content">
+                        <h4>5 Students Need Attention</h4>
+                        <p>These students haven't played any games in the last 3 days.</p>
+                    </div>
+                </div>
+                <div class="insight-card positive">
+                    <div class="insight-icon">🏆</div>
+                    <div class="insight-content">
+                        <h4>3 New High Achievers</h4>
+                        <p>3 students reached Level 5+ this week!</p>
+                    </div>
+                </div>
+                <div class="insight-card info">
+                    <div class="insight-icon">💡</div>
+                    <div class="insight-content">
+                        <h4>Most Popular: Math Easy Mode</h4>
+                        <p>Grade 6-7 students prefer starting with easy difficulty.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Student Details Modal -->
+    <div id="studentModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalStudentName">Student Details</h2>
+            <div class="student-details">
+                <div class="detail-section">
+                    <h3>Performance Overview</h3>
+                    <div class="detail-stats">
+                        <div class="detail-item">
+                            <span class="detail-label">Total Points:</span>
+                            <span class="detail-value" id="modalPoints">1250</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Current Level:</span>
+                            <span class="detail-value" id="modalLevel">Level 12</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Badges Earned:</span>
+                            <span class="detail-value" id="modalBadges">5/6</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-section">
+                    <h3>Recent Activity</h3>
+                    <div id="modalActivity" class="activity-list">
+                        <!-- Activity items will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/teacher.js"></script>
+</body>
+</html>
